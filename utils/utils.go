@@ -30,6 +30,22 @@ func LocalIPsWithoutLoopback() ([]net.IP, error) {
 	return ips, nil
 }
 
+// UniqueSortedStrings returns the unique elements of in, sorted in ascending
+// order. The input slice is not modified.
+func UniqueSortedStrings(in []string) []string {
+	seen := make(map[string]struct{}, len(in))
+	out := make([]string, 0, len(in))
+	for _, s := range in {
+		if _, ok := seen[s]; ok {
+			continue
+		}
+		seen[s] = struct{}{}
+		out = append(out, s)
+	}
+	sort.Strings(out)
+	return out
+}
+
 // sorted string keys
 func SortedStringKeys(x interface{}) []string {
 	t := reflect.TypeOf(x)
